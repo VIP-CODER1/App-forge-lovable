@@ -18,10 +18,11 @@ export interface SupabaseServerClientConfig {
   anonKey: string;
   cookieStore: CookieStore;
   /**
-   * Server Components are read-only — `cookieStore.set` is unavailable in
-   * that context. We swallow the resulting `set`/`remove` no-ops rather than
-   * crash the render. Set to `false` from Route Handlers / Server Actions
-   * where writes are legal.
+   * Server Components are the dominant caller in App Router and `cookies()`
+   * from `next/headers` returns a store whose `.set` *exists but throws*
+   * there. Default `true` (fail-closed) — explicitly pass `false` from
+   * Route Handlers / Server Actions where writes are legal. Flipping the
+   * default after the security-auditor 2026-05-04 pass.
    */
   readOnly?: boolean;
 }
@@ -35,7 +36,7 @@ export interface SupabaseServerClientConfig {
 export function createSupabaseServerClient(
   config: SupabaseServerClientConfig,
 ): SupabaseClient {
-  const { url, anonKey, cookieStore, readOnly = false } = config;
+  const { url, anonKey, cookieStore, readOnly = true } = config;
 
   return createServerClient(url, anonKey, {
     cookies: {
