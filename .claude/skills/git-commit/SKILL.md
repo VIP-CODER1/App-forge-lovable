@@ -8,12 +8,15 @@ description: Create a well-crafted git commit — read the repo's existing commi
 Produces a commit that matches the repo's existing style — not a generic template, not "update files".
 
 ## When to invoke
+
 User wants to commit staged or unstaged changes and wants the message and grouping to be good.
 
 ## Procedure
 
 ### 1. Read the repo's commit style
+
 Run `git log --oneline -20` and note:
+
 - Conventional commits? (`feat:`, `fix:`, `chore:`, etc. with optional scopes)
 - Imperative vs past tense? ("Add" vs "Added")
 - Emoji? (`:sparkles:`, gitmoji)
@@ -24,6 +27,7 @@ Run `git log --oneline -20` and note:
 Match what you see. Don't impose a different style.
 
 ### 2. Assess what's staged
+
 `git diff --staged --stat` — is this one logical change or several?
 
 If several logical changes are staged together, **stop** and ask: "This looks like N distinct changes — <list>. Should I split into separate commits?" Atomic commits are better than bundled ones.
@@ -31,18 +35,22 @@ If several logical changes are staged together, **stop** and ask: "This looks li
 If nothing is staged but there are unstaged changes, offer to stage specific hunks — do not blanket `git add -A`.
 
 ### 3. Understand what changed
+
 `git diff --staged` — read the full diff, not just filenames.
 
 Articulate in one sentence: what behavior changed, or what structure changed, or what was fixed. If you can't articulate it crisply, ask.
 
 ### 4. Write the commit
+
 Subject line (first line):
+
 - Imperative mood ("Add", not "Added" or "Adds")
 - ≤ 72 characters (ideally ≤ 50)
 - Matches the convention observed in step 1
 - Names the change, not the file ("Add email verification to signup", not "Update auth.ts")
 
 Body (optional, but include when non-trivial):
+
 - Wrap at 72 chars
 - Explain the WHY (the what is in the diff)
 - Reference issues/PRs if the repo's convention does
@@ -50,6 +58,7 @@ Body (optional, but include when non-trivial):
 No fluff, no self-praise, no "updated code to be better". Every line earns its place.
 
 ### 5. Preview and commit
+
 Show the message to the user. Let them edit.
 Then run `git commit -m "..."` or use a HEREDOC for multi-line.
 
@@ -63,6 +72,7 @@ Then run `git commit -m "..."` or use a HEREDOC for multi-line.
 ## Examples of good vs bad for a repo using conventional commits
 
 Bad:
+
 ```
 Update auth
 Fixed stuff
@@ -70,6 +80,7 @@ WIP
 ```
 
 Good:
+
 ```
 feat(auth): add email verification to signup flow
 

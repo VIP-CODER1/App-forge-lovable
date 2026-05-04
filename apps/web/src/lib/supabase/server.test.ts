@@ -1,9 +1,6 @@
 import type { CookieOptions } from '@supabase/ssr';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  createSupabaseServerClient,
-  type CookieStore,
-} from './server.js';
+import { createSupabaseServerClient, type CookieStore } from './server.js';
 
 const URL = 'https://platform.supabase.co';
 const ANON = 'anon-key';

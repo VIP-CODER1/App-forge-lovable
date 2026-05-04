@@ -66,7 +66,7 @@ The first migration ([supabase/migrations/0001_init.sql](../../supabase/migratio
 - **Pro:** per-tenant blast radius; one tenant's noisy migration can't hurt others.
 - **Con:** Supabase project provisioning takes 30–60s and costs $25/mo at the cheapest tier — economically dead for the free-tier user the README targets ([README.md:19](../../README.md#L19)).
 - **Con:** every cross-tenant analytic query (admin dashboards, billing rollups) becomes N round-trips.
-- **Verdict:** rejected. This is the right architecture for *generated apps* (each gets its own Supabase project per [README.md:160](../../README.md#L160)) — but applying it to *platform* data is overkill.
+- **Verdict:** rejected. This is the right architecture for _generated apps_ (each gets its own Supabase project per [README.md:160](../../README.md#L160)) — but applying it to _platform_ data is overkill.
 
 ## Consequences
 
@@ -75,29 +75,29 @@ The first migration ([supabase/migrations/0001_init.sql](../../supabase/migratio
 - One migration applies once, to one schema. M2 → M7 migrations stay simple.
 - `pg_dump` of the platform DB is one file; restore is one command.
 - Cross-tenant analytics (usage rollups, billing reports) are plain SQL with `tenant_id` GROUP BY — no fan-out.
-- The `current_tenant_id()` helper is the *only* place tenant identity is decoded; rotating the JWT claim name (or moving to a different auth provider) is a one-function change.
+- The `current_tenant_id()` helper is the _only_ place tenant identity is decoded; rotating the JWT claim name (or moving to a different auth provider) is a one-function change.
 - The helper-function pattern means the cross-tenant probe test only has to assert one invariant per table ("RLS policy uses `current_tenant_id()`"), instead of inspecting bespoke per-table SQL.
 
 ### Negative — and the mitigations
 
 - **The whole isolation guarantee rests on RLS being correct.** A single missing policy or accidentally-permissive policy is a SupaPwn-class leak.
-  - *Mitigation 1:* default-deny means a forgotten policy fails closed (zero rows visible) — a noisy bug that the dashboard surfaces immediately, not a silent leak.
-  - *Mitigation 2:* cross-tenant probe test in CI (post-MVP, but on the roadmap and named in the migration template).
-  - *Mitigation 3:* migration template from M2.3 onward includes a policy block by default; reviewer flags any new tenant-scoped table without one.
+  - _Mitigation 1:_ default-deny means a forgotten policy fails closed (zero rows visible) — a noisy bug that the dashboard surfaces immediately, not a silent leak.
+  - _Mitigation 2:_ cross-tenant probe test in CI (post-MVP, but on the roadmap and named in the migration template).
+  - _Mitigation 3:_ migration template from M2.3 onward includes a policy block by default; reviewer flags any new tenant-scoped table without one.
 
 - **Service role bypasses RLS.** Any code path running with `SUPABASE_SERVICE_ROLE_KEY` can read/write any tenant.
-  - *Mitigation:* service role is used in two places only — the Clerk webhook (`apps/web/src/app/api/webhooks/clerk`) and the agent worker (`apps/agent`). Both are server-only, both are typed to accept a `tenant_id` and refuse to operate without one (enforced in the persistence wrapper, not RLS).
+  - _Mitigation:_ service role is used in two places only — the Clerk webhook (`apps/web/src/app/api/webhooks/clerk`) and the agent worker (`apps/agent`). Both are server-only, both are typed to accept a `tenant_id` and refuse to operate without one (enforced in the persistence wrapper, not RLS).
 
 - **JWT claim contract Clerk → Supabase.** The `tenant_id` claim must be present in every JWT. Misconfigured Clerk template = 100% of authenticated reads return zero rows.
-  - *Mitigation:* Clerk JWT template is checked into `infra/clerk/jwt-template.json` (lands with M2.4); a smoke test in CI signs a fixture JWT and asserts the claim appears.
+  - _Mitigation:_ Clerk JWT template is checked into `infra/clerk/jwt-template.json` (lands with M2.4); a smoke test in CI signs a fixture JWT and asserts the claim appears.
 
 - **Future migration to schema-per-tenant or DB-per-tenant is a non-trivial backfill.** If the product grows into a regulated industry where shared-schema is unacceptable, every existing tenant's rows have to be physically moved.
-  - *Acknowledged.* This is the bet we're taking. The README's target audience (non-developer creators making personal tools) is the opposite of the regulated-industry case. If app-forge ever lands an enterprise tier, an "enterprise tenants live in their own DB" carve-out is straightforward without changing the shared-tier model.
+  - _Acknowledged._ This is the bet we're taking. The README's target audience (non-developer creators making personal tools) is the opposite of the regulated-industry case. If app-forge ever lands an enterprise tier, an "enterprise tenants live in their own DB" carve-out is straightforward without changing the shared-tier model.
 
 ### Operational
 
 - Adding a tenant-scoped table = three SQL statements: `create table … (tenant_id uuid not null …)`, `alter table … enable row level security`, `create policy … using (tenant_id = public.current_tenant_id())`.
-- Adding a *non-tenant-scoped* table (e.g. a `system_health` rollup) requires explicit reviewer call-out: must justify why no `tenant_id` is appropriate.
+- Adding a _non-tenant-scoped_ table (e.g. a `system_health` rollup) requires explicit reviewer call-out: must justify why no `tenant_id` is appropriate.
 
 ## References
 

@@ -8,6 +8,7 @@ description: Three-stage feature workflow — create a detailed spec, decompose 
 Three commands, one workflow. Use them in order for big changes.
 
 ## When to invoke
+
 Anything that can't fit cleanly in a single `/feature-implementation` session — multi-module features, cross-cutting refactors, migrations, anything estimated at > half a day. For smaller work, `/planning` + `/feature-implementation` is enough.
 
 ## The three stages
@@ -59,6 +60,7 @@ If `task number` is omitted, show progress and ask which to execute.
 ## Output locations
 
 Everything lives under `.claude/memory-bank/<branch>/`:
+
 - `specs/<feature>.md` — the spec
 - `tasks/<feature>.md` — the task list with inline code
 - `sessions/<date>.md` — work log (written by session-summary hook)

@@ -2,7 +2,7 @@
 
 > Turn a sentence into a deployed app. Browser-only. No code required.
 
-**app-forge** is a platform that takes a natural-language prompt — *"a dashboard charting last month's sales from this CSV"*, *"a Q&A bot over my Slack workspace"* — and ships a real, deployed **React + Supabase** application with its own URL, OAuth connectors, and a live preview. End-to-end, in the browser.
+**app-forge** is a platform that takes a natural-language prompt — _"a dashboard charting last month's sales from this CSV"_, _"a Q&A bot over my Slack workspace"_ — and ships a real, deployed **React + Supabase** application with its own URL, OAuth connectors, and a live preview. End-to-end, in the browser.
 
 It's a Lovable-style builder, rebuilt around three ideas the current generation of AI app-builders gets wrong.
 
@@ -22,7 +22,7 @@ Target audience: non-developer creators who want to ship a working tool today, n
 
 ## MVP slice
 
-The smallest end-to-end demo we will ship first — every other feature in this README is *post-MVP*:
+The smallest end-to-end demo we will ship first — every other feature in this README is _post-MVP_:
 
 1. User signs in to `apps/web` (Clerk).
 2. User submits a single prompt in a minimal builder UI.
@@ -40,24 +40,26 @@ Success criterion for MVP: a non-developer can go from prompt to live URL in und
 ## Features
 
 ### For the user
-- **Builder chat** — describe the app, iterate by chatting, watch the agent work in real time *(planned)*
-- **Dashboard** — every app you've made, in one place: open, share, fork, iterate *(planned)*
-- **Auth via Clerk** — email + password, Google, GitHub *(planned)*
-- **OAuth connectors** — connect Slack and Google Drive once, reuse across every app you build *(planned)*
-- **Per-app live URL** — each generated app gets its own Vercel project and shareable URL *(planned)*
-- **App templates** — data analysis, Q&A bots, summarization, notification flows, custom *(planned)*
+
+- **Builder chat** — describe the app, iterate by chatting, watch the agent work in real time _(planned)_
+- **Dashboard** — every app you've made, in one place: open, share, fork, iterate _(planned)_
+- **Auth via Clerk** — email + password, Google, GitHub _(planned)_
+- **OAuth connectors** — connect Slack and Google Drive once, reuse across every app you build _(planned)_
+- **Per-app live URL** — each generated app gets its own Vercel project and shareable URL _(planned)_
+- **App templates** — data analysis, Q&A bots, summarization, notification flows, custom _(planned)_
 
 ### Under the hood
-- **LangGraph agent loop** with `plan → generate-actions → run → verify → fix` stages *(planned)*
-- **Action Runner** with a typed action vocabulary: `write_file | delete_file | read_file | run_shell | deploy` *(types stubbed)*
-- **Nango-backed connectors** for OAuth + sync — one integration, many generated apps *(planned)*
-- **Scaffold templates** the agent clones into each new app (MVP: Vite + React + Tailwind + shadcn/ui + Supabase) *(planned)*
-- **Default-deny RLS** + cross-tenant probe test required to pass CI on every platform table *(policy locked, code pending)*
-- **Budgeted runs** — iteration caps + daily per-user token caps; no runaway loops *(policy locked, code pending)*
-- **Per-app Vercel deploys** via the Vercel Deploy API *(planned)*
-- **CI gate** — lint + format-check + typecheck + test on every PR *(shipped)*
 
-> Status legend: *shipped* = working today · *types stubbed* = TypeScript shapes exist but no executor · *planned* = designed, not yet started · *policy locked* = decided in CLAUDE.md, code pending.
+- **LangGraph agent loop** with `plan → generate-actions → run → verify → fix` stages _(planned)_
+- **Action Runner** with a typed action vocabulary: `write_file | delete_file | read_file | run_shell | deploy` _(types stubbed)_
+- **Nango-backed connectors** for OAuth + sync — one integration, many generated apps _(planned)_
+- **Scaffold templates** the agent clones into each new app (MVP: Vite + React + Tailwind + shadcn/ui + Supabase) _(planned)_
+- **Default-deny RLS** + cross-tenant probe test required to pass CI on every platform table _(policy locked, code pending)_
+- **Budgeted runs** — iteration caps + daily per-user token caps; no runaway loops _(policy locked, code pending)_
+- **Per-app Vercel deploys** via the Vercel Deploy API _(planned)_
+- **CI gate** — lint + format-check + typecheck + test on every PR _(shipped)_
+
+> Status legend: _shipped_ = working today · _types stubbed_ = TypeScript shapes exist but no executor · _planned_ = designed, not yet started · _policy locked_ = decided in CLAUDE.md, code pending.
 
 ---
 
@@ -163,14 +165,14 @@ flowchart LR
 
 The platform Postgres schema (Supabase) — every table carries `tenant_id` and ships with default-deny RLS:
 
-| Table | Purpose | Notes |
-|---|---|---|
-| `users` | Clerk-mirrored user records | `clerk_user_id` is the external key; `tenant_id` = user id for solo accounts |
-| `apps` | One row per generated app | `vercel_project_id`, `supabase_project_ref`, `scaffold_name`, status |
-| `runs` | One row per agent invocation on an app | `prompt`, `status`, `iteration_count`, `tokens_used`, timing |
-| `actions` | Append-only log of every executed action | FK to `runs`; `kind`, `payload`, `result`, `duration_ms` |
-| `connectors` | Per-user OAuth grants via Nango | `provider`, `nango_connection_id`, `scopes` — never stores raw tokens |
-| `usage_daily` | Per-user token & run counters for budget enforcement | rolled up daily; primary key `(user_id, date)` |
+| Table         | Purpose                                              | Notes                                                                        |
+| ------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `users`       | Clerk-mirrored user records                          | `clerk_user_id` is the external key; `tenant_id` = user id for solo accounts |
+| `apps`        | One row per generated app                            | `vercel_project_id`, `supabase_project_ref`, `scaffold_name`, status         |
+| `runs`        | One row per agent invocation on an app               | `prompt`, `status`, `iteration_count`, `tokens_used`, timing                 |
+| `actions`     | Append-only log of every executed action             | FK to `runs`; `kind`, `payload`, `result`, `duration_ms`                     |
+| `connectors`  | Per-user OAuth grants via Nango                      | `provider`, `nango_connection_id`, `scopes` — never stores raw tokens        |
+| `usage_daily` | Per-user token & run counters for budget enforcement | rolled up daily; primary key `(user_id, date)`                               |
 
 A cross-tenant probe test in CI selects every row from every table as a non-owning tenant and asserts zero rows. New tables must add themselves to the probe.
 
@@ -193,14 +195,14 @@ Concrete numbers (subject to revision in `docs/adr/0002-agent-budgets.md` once s
 
 To run the platform locally you'll need accounts and API keys for:
 
-| Service | Why | Scope |
-|---|---|---|
-| Clerk | Platform auth | One app per environment |
-| Supabase | Platform DB + storage; also the per-app DB target | Two projects: `platform` + a generated-app template project |
-| Vercel | Platform host + Deploy API for generated apps | Personal/team account with Deploy API access |
-| Nango | OAuth for Slack & Google Drive connectors | One Nango project; configure Slack + Google OAuth apps |
-| LLM provider | Powers the agent (via Vercel AI SDK) | Anthropic or OpenAI key, billed per run |
-| GitHub | (optional) Generated-app source pushes | OAuth app for repo creation |
+| Service      | Why                                               | Scope                                                       |
+| ------------ | ------------------------------------------------- | ----------------------------------------------------------- |
+| Clerk        | Platform auth                                     | One app per environment                                     |
+| Supabase     | Platform DB + storage; also the per-app DB target | Two projects: `platform` + a generated-app template project |
+| Vercel       | Platform host + Deploy API for generated apps     | Personal/team account with Deploy API access                |
+| Nango        | OAuth for Slack & Google Drive connectors         | One Nango project; configure Slack + Google OAuth apps      |
+| LLM provider | Powers the agent (via Vercel AI SDK)              | Anthropic or OpenAI key, billed per run                     |
+| GitHub       | (optional) Generated-app source pushes            | OAuth app for repo creation                                 |
 
 A stub `.env.example` will land at the repo root before the first feature milestone (currently missing — tracked).
 
@@ -221,21 +223,21 @@ A full threat model with mitigations and residual risk per item lands in `docs/a
 
 ## Tech stack
 
-| Layer | Choice |
-|---|---|
-| Runtime | Node ≥ 20.11 |
-| Language | TypeScript 5.6 (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) |
-| Package manager | pnpm 9 (workspaces) |
-| Platform UI | Next.js 15 (App Router) |
-| Auth | Clerk |
-| Agent | LangGraph + Vercel AI SDK |
-| DB / backend | Supabase (Postgres, Auth, Storage, Edge Functions) |
-| OAuth / sync | Nango |
-| Deploy target | Vercel Deploy API (per-app projects) |
-| UI kit | Tailwind + shadcn/ui (in scaffolds) |
-| Tests | Vitest (unit/integration) · Playwright (e2e, planned) |
-| Lint / format | ESLint 9 flat config + Prettier 3 |
-| CI | GitHub Actions (lint · format-check · typecheck · test) |
+| Layer           | Choice                                                                            |
+| --------------- | --------------------------------------------------------------------------------- |
+| Runtime         | Node ≥ 20.11                                                                      |
+| Language        | TypeScript 5.6 (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) |
+| Package manager | pnpm 9 (workspaces)                                                               |
+| Platform UI     | Next.js 15 (App Router)                                                           |
+| Auth            | Clerk                                                                             |
+| Agent           | LangGraph + Vercel AI SDK                                                         |
+| DB / backend    | Supabase (Postgres, Auth, Storage, Edge Functions)                                |
+| OAuth / sync    | Nango                                                                             |
+| Deploy target   | Vercel Deploy API (per-app projects)                                              |
+| UI kit          | Tailwind + shadcn/ui (in scaffolds)                                               |
+| Tests           | Vitest (unit/integration) · Playwright (e2e, planned)                             |
+| Lint / format   | ESLint 9 flat config + Prettier 3                                                 |
+| CI              | GitHub Actions (lint · format-check · typecheck · test)                           |
 
 ---
 
@@ -284,17 +286,17 @@ These are enforced — by hooks, by CI, or by review.
 
 Sequenced milestones — each one ends with something demoable. Dependencies flow top-to-bottom.
 
-| # | Milestone | Done when |
-|---|---|---|
-| 0 | **Foundations** *(in progress)* | `infra/` and `docs/adr/` directories exist; `.env.example` checked in; ADR-0001 (stack selection) and ADR-0002 (agent budgets) written |
-| 1 | **Platform shell** | Next.js 15 app boots in `apps/web`; Clerk auth wired; empty dashboard route protected |
-| 2 | **Platform DB + RLS** | Supabase migrations for `users`/`apps`/`runs`/`actions` tables; default-deny RLS; cross-tenant probe test in CI |
-| 3 | **Action Runner executor** | `write_file` + `run_shell` + `deploy` actions execute end-to-end against a fixture scaffold; sandboxed `run_shell` |
-| 4 | **`react-supabase` scaffold** | Vite + React + Tailwind + shadcn/ui + Supabase client template clones cleanly via the runner |
-| 5 | **Single-pass agent (MVP)** | LangGraph plan→generate→run path produces a deployed app from a prompt; **MVP demo unlocked** |
-| 6 | **Verify + fix loop** | Verify stage runs the criteria above; fix loop iterates under cap; user-prompt-on-cap |
-| 7 | **Connectors** | Nango integration for Slack + Google Drive; tokens never touch our DB |
-| 8 | **Hardening** | Threat-model items 1–6 fully mitigated; Playwright e2e suite covers the golden path |
+| #   | Milestone                       | Done when                                                                                                                              |
+| --- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 0   | **Foundations** _(in progress)_ | `infra/` and `docs/adr/` directories exist; `.env.example` checked in; ADR-0001 (stack selection) and ADR-0002 (agent budgets) written |
+| 1   | **Platform shell**              | Next.js 15 app boots in `apps/web`; Clerk auth wired; empty dashboard route protected                                                  |
+| 2   | **Platform DB + RLS**           | Supabase migrations for `users`/`apps`/`runs`/`actions` tables; default-deny RLS; cross-tenant probe test in CI                        |
+| 3   | **Action Runner executor**      | `write_file` + `run_shell` + `deploy` actions execute end-to-end against a fixture scaffold; sandboxed `run_shell`                     |
+| 4   | **`react-supabase` scaffold**   | Vite + React + Tailwind + shadcn/ui + Supabase client template clones cleanly via the runner                                           |
+| 5   | **Single-pass agent (MVP)**     | LangGraph plan→generate→run path produces a deployed app from a prompt; **MVP demo unlocked**                                          |
+| 6   | **Verify + fix loop**           | Verify stage runs the criteria above; fix loop iterates under cap; user-prompt-on-cap                                                  |
+| 7   | **Connectors**                  | Nango integration for Slack + Google Drive; tokens never touch our DB                                                                  |
+| 8   | **Hardening**                   | Threat-model items 1–6 fully mitigated; Playwright e2e suite covers the golden path                                                    |
 
 Pre-milestone-0 status: monorepo, CI gate, ESLint/Vitest/TS configs, and the workspace skeleton for every package are in place. Each `apps/*` and `packages/*` workspace currently exports a single placeholder constant or type — implementations land milestone by milestone.
 

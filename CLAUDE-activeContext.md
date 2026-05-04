@@ -3,27 +3,29 @@
 Living notebook for what's in progress RIGHT NOW. Update whenever you start, switch, or finish a work thread. Claude reads this on session start to understand where to pick up.
 
 ## Current focus
-<!-- What are you working on this week? One paragraph, written in the present tense. -->
-<!-- Example:
-     Building the email verification flow for signup. The endpoint is wired up
-     (src/auth/verify.ts) but the email template is placeholder. Blocker:
-     waiting on product to confirm copy.
--->
+
+Starting milestone 2 (Platform DB + RLS, MVP subset). About to apply the first Supabase migration (`infra/supabase/migrations/0001_init.sql`) creating `users` + `apps` tables with default-deny RLS. This is the first migration in the project — booting Postgres for the first time.
 
 ## In-flight changes
-<!-- What has uncommitted or un-merged work? Include branch names. -->
-- [ ] <branch> — <what it's doing> — <status / blocker>
+
+- [ ] `main` — bootstrap commit landed (`d98b575`); pre-db-migration checkpoint about to be created — _ready for M2 task 2 (migration tooling + first migration)_
 
 ## Questions open
+
 <!-- What do you need input on before proceeding? -->
+
 - <question> — <from whom>
 
 ## Recently finished
+
 <!-- What landed in the last 7 days? Keep short — just enough for a new session to know what just happened. -->
+
 - <change> — <PR link or commit sha>
 
 ## Next up
+
 <!-- Ranked by priority, not date. -->
+
 1. <thing>
 2. <thing>
 3. <thing>

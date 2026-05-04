@@ -4,11 +4,11 @@
 
 Accepted — 2026-05-04.
 
-Captures the stack already declared in [README.md → Tech stack](../../README.md#tech-stack) and the decisions locked in [.claude/memory-bank/main/specs/milestone-0-foundations.md → Resolved decisions](../../.claude/memory-bank/main/specs/milestone-0-foundations.md#resolved-decisions-2026-04-30). This ADR exists to satisfy the [CLAUDE.md](../../CLAUDE.md) non-negotiable: *"Never introduce new runtime dependencies without an ADR in `/docs/adr/`"* — without it, the `react`, `@supabase/ssr`, and `@supabase/supabase-js` adds in commits `c494214` and `ef427f6` would be policy violations.
+Captures the stack already declared in [README.md → Tech stack](../../README.md#tech-stack) and the decisions locked in [.claude/memory-bank/main/specs/milestone-0-foundations.md → Resolved decisions](../../.claude/memory-bank/main/specs/milestone-0-foundations.md#resolved-decisions-2026-04-30). This ADR exists to satisfy the [CLAUDE.md](../../CLAUDE.md) non-negotiable: _"Never introduce new runtime dependencies without an ADR in `/docs/adr/`"_ — without it, the `react`, `@supabase/ssr`, and `@supabase/supabase-js` adds in commits `c494214` and `ef427f6` would be policy violations.
 
 ## Context
 
-We're building app-forge — a platform that takes a natural-language prompt and ships a deployed React+Supabase application. The platform itself is a Next.js + Supabase app; the *generated apps* it produces are themselves Vite + React + Supabase. The platform stack must be chosen once, locked, and never drift mid-milestone (see [README.md threat-model bullet on stack churn](../../README.md#risks)).
+We're building app-forge — a platform that takes a natural-language prompt and ships a deployed React+Supabase application. The platform itself is a Next.js + Supabase app; the _generated apps_ it produces are themselves Vite + React + Supabase. The platform stack must be chosen once, locked, and never drift mid-milestone (see [README.md threat-model bullet on stack churn](../../README.md#risks)).
 
 The README's roadmap commits the next ~6–10 weeks of build to this stack. Picking it wrong is expensive. Picking it indecisively is more expensive — every new runtime dep needs an ADR; without a parent stack ADR every dep ADR is litigating the same five questions from scratch.
 
@@ -18,26 +18,26 @@ This ADR is the single, durable answer to those five questions.
 
 The platform stack:
 
-| Layer | Choice | Pinned at |
-|---|---|---|
-| Runtime | Node | ≥ 20.11 |
-| Language | TypeScript | 5.6, strict (`verbatimModuleSyntax`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`) |
-| Package manager | pnpm | 9 (workspaces) |
-| Platform UI | Next.js | 15 (App Router) |
-| UI runtime | React | 18 |
-| Auth | Clerk (`@clerk/nextjs`) | 5.x at install time (M1.3) |
-| DB / backend | Supabase (Postgres 15, Storage, Edge Functions) | Postgres 15 |
-| Supabase client (SSR) | `@supabase/ssr` | 0.5.x |
-| Supabase client (core) | `@supabase/supabase-js` | 2.45.x |
-| Agent runtime | LangGraph | latest at M5 install |
-| LLM SDK | Vercel AI SDK | latest at M5 install |
-| LLM provider | OpenAI (default; provider-agnostic via Vercel AI SDK) | per-model |
-| OAuth / sync | Nango | latest at M7 install |
-| Deploy target | Vercel Deploy API (per-app projects) | latest at M3.6 |
-| UI kit (in scaffolds) | Tailwind + shadcn/ui | latest at M4 |
-| Tests | Vitest (unit/integration) · Playwright (e2e, M8) | 2.1 / TBD |
-| Lint / format | ESLint 9 (flat config) + Prettier 3 | 9 / 3 |
-| CI | GitHub Actions | n/a |
+| Layer                  | Choice                                                | Pinned at                                                                                      |
+| ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Runtime                | Node                                                  | ≥ 20.11                                                                                        |
+| Language               | TypeScript                                            | 5.6, strict (`verbatimModuleSyntax`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`) |
+| Package manager        | pnpm                                                  | 9 (workspaces)                                                                                 |
+| Platform UI            | Next.js                                               | 15 (App Router)                                                                                |
+| UI runtime             | React                                                 | 18                                                                                             |
+| Auth                   | Clerk (`@clerk/nextjs`)                               | 5.x at install time (M1.3)                                                                     |
+| DB / backend           | Supabase (Postgres 15, Storage, Edge Functions)       | Postgres 15                                                                                    |
+| Supabase client (SSR)  | `@supabase/ssr`                                       | 0.5.x                                                                                          |
+| Supabase client (core) | `@supabase/supabase-js`                               | 2.45.x                                                                                         |
+| Agent runtime          | LangGraph                                             | latest at M5 install                                                                           |
+| LLM SDK                | Vercel AI SDK                                         | latest at M5 install                                                                           |
+| LLM provider           | OpenAI (default; provider-agnostic via Vercel AI SDK) | per-model                                                                                      |
+| OAuth / sync           | Nango                                                 | latest at M7 install                                                                           |
+| Deploy target          | Vercel Deploy API (per-app projects)                  | latest at M3.6                                                                                 |
+| UI kit (in scaffolds)  | Tailwind + shadcn/ui                                  | latest at M4                                                                                   |
+| Tests                  | Vitest (unit/integration) · Playwright (e2e, M8)      | 2.1 / TBD                                                                                      |
+| Lint / format          | ESLint 9 (flat config) + Prettier 3                   | 9 / 3                                                                                          |
+| CI                     | GitHub Actions                                        | n/a                                                                                            |
 
 The five questions this ADR closes:
 
@@ -52,7 +52,7 @@ The five questions this ADR closes:
 ### Auth — Supabase Auth instead of Clerk
 
 - Pro: one provider for platform auth + generated-app DB. Cheaper (Supabase is one bill).
-- Con: couples blast radii. A Supabase auth incident knocks out *both* the platform sign-in *and* the generated-apps' user logins.
+- Con: couples blast radii. A Supabase auth incident knocks out _both_ the platform sign-in _and_ the generated-apps' user logins.
 - Con: less polish on hosted UI; we'd burn time building flows Clerk gives us free.
 - **Verdict: rejected.** The blast-radius separation is worth the second bill.
 
@@ -86,7 +86,7 @@ The five questions this ADR closes:
 - Pro (Cloudflare): per-app deploys are fast; pricing model is generous.
 - Con: programmatic per-project creation surfaces are less mature than Vercel's; Deploy API → "create new project from upload" is well-trodden on Vercel.
 - Con: the platform itself runs on Vercel; using a different host for generated apps adds an N+1 ops surface for an MVP.
-- **Verdict: rejected.** Same provider for platform + generated apps (different *teams* per ADR-0001 mitigation), one set of token-rotation runbooks.
+- **Verdict: rejected.** Same provider for platform + generated apps (different _teams_ per ADR-0001 mitigation), one set of token-rotation runbooks.
 
 ## Consequences
 
@@ -99,20 +99,20 @@ The five questions this ADR closes:
 ### Negative — and the mitigations
 
 - **One-vendor concentration risk.** Vercel hosts the platform and the generated apps. Clerk owns auth. Supabase owns the DB.
-  - *Mitigation:* per-app deploys live in a separate Vercel team from the platform (per [ADR-0001 → Mitigation re service role](./0001-supabase-multitenancy.md)). Clerk's lock-in is real and accepted; auth is sticky regardless of provider.
+  - _Mitigation:_ per-app deploys live in a separate Vercel team from the platform (per [ADR-0001 → Mitigation re service role](./0001-supabase-multitenancy.md)). Clerk's lock-in is real and accepted; auth is sticky regardless of provider.
 
 - **Stack churn during a 6–10 week build.** Next 15, Clerk SDK, LangGraph, AI SDK all on weekly cadences.
-  - *Mitigation:* version-pin in `package.json`, bump only between phases via `dependency-upgrade`, freeze any dep with > 1 breaking change/week into a single dedicated bump phase.
+  - _Mitigation:_ version-pin in `package.json`, bump only between phases via `dependency-upgrade`, freeze any dep with > 1 breaking change/week into a single dedicated bump phase.
 
 - **`@supabase/ssr` is on a 0.x major.** Pre-1.0 means breaking changes between minors are allowed.
-  - *Mitigation:* pin to a specific minor; bump consciously. The IDE deprecation hint flagged on `createServerClient`'s callback signature (2026-05-04) is exactly this — `getAll/setAll` is the new shape; track migration in a follow-up before any further `apps/web/src/lib/supabase/` work.
+  - _Mitigation:_ pin to a specific minor; bump consciously. The IDE deprecation hint flagged on `createServerClient`'s callback signature (2026-05-04) is exactly this — `getAll/setAll` is the new shape; track migration in a follow-up before any further `apps/web/src/lib/supabase/` work.
 
 - **Provider-agnostic LLM constraint is a code-review burden.** `import OpenAI from 'openai'` will sneak in if reviewers don't catch it.
-  - *Mitigation:* track an ESLint `no-restricted-imports` rule banning provider SDKs in agent code (separate ADR if/when added).
+  - _Mitigation:_ track an ESLint `no-restricted-imports` rule banning provider SDKs in agent code (separate ADR if/when added).
 
 ### Operational
 
-- Adding a new runtime dep: file a one-paragraph addendum to *this* ADR (or a new ADR superseding the relevant table row) before the install. Don't repeat the alternative analysis if this ADR already covers the layer.
+- Adding a new runtime dep: file a one-paragraph addendum to _this_ ADR (or a new ADR superseding the relevant table row) before the install. Don't repeat the alternative analysis if this ADR already covers the layer.
 - Bumping a major: `dependency-upgrade` skill produces the changelog summary; the ADR's pinned version updates as a one-line edit in the table.
 - Removing a layer (e.g. dropping LangGraph for raw AI SDK chains): a new ADR superseding ADR-0002, not an in-place edit.
 

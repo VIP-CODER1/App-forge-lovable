@@ -10,6 +10,7 @@ Manual counterpart to the `create-checkpoint` Stop hook. Use it at arbitrary poi
 ## Commands
 
 ### Create a checkpoint
+
 `/checkpoint:create [name]`
 
 - Stashes the current working tree (including untracked) with message `claude-checkpoint: <name> @ <timestamp>`
@@ -17,16 +18,19 @@ Manual counterpart to the `create-checkpoint` Stop hook. Use it at arbitrary poi
 - If name is omitted, uses a timestamp-only label
 
 ### List checkpoints
+
 `/checkpoint:list`
 
 Show all stash entries matching `claude-checkpoint:` with their timestamp and optional name.
 
 Runs:
+
 ```bash
 git stash list | grep 'claude-checkpoint:'
 ```
 
 ### Restore a checkpoint
+
 `/checkpoint:restore [name-or-index]`
 
 - Matches on name or on stash index (`stash@{N}`)
@@ -36,6 +40,7 @@ git stash list | grep 'claude-checkpoint:'
 ## Procedure
 
 ### Create
+
 1. Confirm we're in a git repo (`git rev-parse --git-dir`).
 2. If the tree is clean, tell the user nothing to checkpoint and exit.
 3. `git stash push -u -m "claude-checkpoint: <name> @ <ts>"`
@@ -43,6 +48,7 @@ git stash list | grep 'claude-checkpoint:'
 5. Tell the user: "Checkpoint created: `<name>`. Restore with `/checkpoint:restore <name>`."
 
 ### List
+
 1. Run `git stash list | grep 'claude-checkpoint:'`.
 2. Parse and format:
    ```
@@ -52,6 +58,7 @@ git stash list | grep 'claude-checkpoint:'
    ```
 
 ### Restore
+
 1. Find the stash matching the name or index.
 2. If the working tree is dirty, auto-checkpoint first (name: `auto-before-restore-<ts>`).
 3. `git stash apply stash@{N}` (apply, not pop — we keep the checkpoint around).

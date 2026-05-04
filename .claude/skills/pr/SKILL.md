@@ -8,11 +8,13 @@ description: Open a pull request with a well-written title, body, test plan, and
 Turns a ready branch into a reviewable pull request.
 
 ## When to invoke
+
 Branch has the work done and the user is ready for review.
 
 ## Procedure
 
 ### 1. Pre-flight checks (non-negotiable)
+
 Before writing any PR body, confirm:
 
 - **Branch is ahead of the base** — `git log base..HEAD` shows commits
@@ -25,56 +27,69 @@ Before writing any PR body, confirm:
 If any fail, **stop** and tell the user what's failing. Do not open a PR with known issues unless the user explicitly says "open it anyway, I know".
 
 ### 2. Understand the full change
+
 Read every commit since divergence: `git log base..HEAD` and `git diff base...HEAD`.
 
 The PR describes the **cumulative change**, not the latest commit.
 
 ### 3. Draft the title
+
 - Short: ≤ 70 characters
 - Specific: names what changes, not the file
 - Matches the repo's PR title style (check recent merged PRs: `gh pr list --state merged --limit 10`)
 
 Good:
+
 - `feat(auth): add email verification to signup`
 - `fix(payments): retry Stripe on 429 with exponential backoff`
 - `refactor(orders): extract fulfillment into its own module`
 
 Bad:
+
 - `updates`
 - `Fix bug`
 - `Lots of changes to make things better`
 
 ### 4. Draft the body
+
 Standard sections, in this order:
 
 ```markdown
 ## Summary
+
 <1-3 bullets: what changed and the user/business-facing result>
 
 ## Why
+
 <1-2 sentences: the motivation. Link issue or ADR if applicable.>
 
 ## Changes
+
 <file-level or module-level list of what's in this PR, grouped logically>
 
 ## Test plan
+
 - [ ] <specific thing to check, with command or URL>
 - [ ] <another thing>
 - [ ] <etc>
 
 ## Screenshots / recordings
+
 <Include for any UI change. Dimensions: mobile + desktop if responsive.>
 
 ## Rollback plan
+
 <How to revert if this goes bad. Often "git revert", but sometimes requires feature-flag flip, DB migration rollback, etc.>
 
 ## Risks
+
 <What could break? What did we consider and reject?>
 ```
 
 Omit sections that don't apply (no UI changes → no screenshots section).
 
 ### 5. Create the PR
+
 Use `gh pr create` with a HEREDOC for the body:
 
 ```bash
@@ -88,6 +103,7 @@ EOF
 Open the PR URL when done so the user sees it.
 
 ### 6. Add labels and reviewers if the repo convention calls for it
+
 Check `.github/CODEOWNERS` or recent PRs for the pattern.
 
 ## Rules

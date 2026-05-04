@@ -6,6 +6,7 @@ description: Perform a thorough code review focused on correctness, security, ma
 # Code Review
 
 ## When to invoke
+
 The moment the user asks for feedback, a check, or a sanity-pass on changes. Do not wait for the literal word "review".
 
 ## Procedure
@@ -34,6 +35,7 @@ The moment the user asks for feedback, a check, or a sanity-pass on changes. Do 
 6. **End with a go/no-go recommendation**: `APPROVE`, `REQUEST CHANGES`, or `NEEDS DISCUSSION`. If BLOCKER or MAJOR items exist, you cannot approve.
 
 ## Anti-patterns to avoid
+
 - Vague advice ("this could be cleaner") — always propose the specific change.
 - Style nits masquerading as blockers.
 - Skipping files because the diff "looks trivial" — trivial-looking changes hide bugs.
@@ -45,19 +47,24 @@ The moment the user asks for feedback, a check, or a sanity-pass on changes. Do 
 ## Review: <scope>
 
 ### BLOCKER (N)
+
 1. `path/to/file.ts:42` — <issue>
    **Why:** <impact>
    **Fix:** <concrete change>
 
 ### MAJOR (N)
+
 ...
 
 ### MINOR (N)
+
 ...
 
 ### NIT (N)
+
 ...
 
 ### Recommendation: APPROVE | REQUEST CHANGES | NEEDS DISCUSSION
+
 <one-sentence rationale>
 ```

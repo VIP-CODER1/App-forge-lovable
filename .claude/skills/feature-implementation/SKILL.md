@@ -8,6 +8,7 @@ description: Implement a new feature end-to-end with scaffolding, tests, and doc
 This skill **routes**. It does not try to contain every detail. Load the reference for the area you're touching; run the script for the deterministic bits.
 
 ## When to invoke
+
 - User asks to build/add/implement anything bigger than a trivial change.
 - `/planning` just produced a spec and you're moving to execution.
 
@@ -15,19 +16,19 @@ This skill **routes**. It does not try to contain every detail. Load the referen
 
 ### Load references based on what you're touching
 
-| If the feature touches... | Read before writing |
-|---|---|
-| Core domain logic | `references/architecture.md` |
-| Tests (always) | `references/testing-strategy.md` |
-| HTTP handlers / API | `references/api-conventions.md` |
+| If the feature touches... | Read before writing              |
+| ------------------------- | -------------------------------- |
+| Core domain logic         | `references/architecture.md`     |
+| Tests (always)            | `references/testing-strategy.md` |
+| HTTP handlers / API       | `references/api-conventions.md`  |
 
 ### Run scripts for deterministic work
 
-| Task | Script |
-|---|---|
+| Task                                           | Script                          |
+| ---------------------------------------------- | ------------------------------- |
 | Create a new component/module with boilerplate | `scripts/scaffold_component.py` |
-| Validate a DB migration is reversible | `scripts/validate_migration.sh` |
-| Check coverage after adding tests | `scripts/check_coverage.py` |
+| Validate a DB migration is reversible          | `scripts/validate_migration.sh` |
+| Check coverage after adding tests              | `scripts/check_coverage.py`     |
 
 Scripts are bundled in `.claude/skills/feature-implementation/scripts/`. Claude executes them rather than re-deriving the logic each time.
 
@@ -53,6 +54,7 @@ Scripts are bundled in `.claude/skills/feature-implementation/scripts/`. Claude 
 8. **PR with structured description.** Include: what changed, why, how to verify, screenshots if UI, rollback plan.
 
 ## Anti-patterns to avoid
+
 - Starting to implement without reading the code that's already there.
 - "I'll write tests after." The post-write-test hook will flag this but the discipline matters too.
 - Big-bang PRs. Multiple small PRs are almost always better than one huge one.

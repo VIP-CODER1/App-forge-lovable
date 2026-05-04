@@ -8,48 +8,58 @@ description: Safely upgrade one or more project dependencies — read changelogs
 One-dependency-at-a-time discipline. Never bulk upgrade — you can't tell which upgrade broke what.
 
 ## When to invoke
+
 User wants to bump a library, framework, or runtime. Distinct from routine "latest patch" sweeps (use the package manager's lockfile commands directly for that).
 
 ## Procedure — for each dependency
 
 ### 1. Baseline
+
 - Tests must be green.
 - Note the current version: `<name>@<current>`.
 - Confirm there's a clean working tree (or stash first via `/checkpoint:create pre-upgrade-<name>`).
 
 ### 2. Find the target version
+
 - Latest stable (not alpha/beta/rc unless user explicitly wants pre-release)
 - Or: the version the user requested
 
 ### 3. Read the changelog
+
 - Every major version bump: check CHANGELOG / release notes / migration guide. Don't skip this.
 - List the **breaking changes** that apply to our usage.
 - If our code uses any removed/renamed APIs, list which files.
 - Minor versions: scan for behavior changes; usually safe but verify deprecation warnings.
 
 ### 4. Check for security advisories
+
 - `npm audit` / `pip-audit` / `govulncheck` — is this an upgrade that fixes a CVE? Note it for the commit.
 
 ### 5. Apply the upgrade
+
 - Update the version in the manifest.
 - Regenerate the lockfile (`pnpm install`, `pip install -r requirements.txt`, `go mod tidy`, etc.).
 - Commit the manifest + lockfile together: `chore(deps): bump <name> from <old> to <new>`.
 
 ### 6. Fix breaking changes
+
 - Apply any code changes from the migration guide.
 - Run the suite. If it's red, find the root cause before continuing.
 - Each batch of migration fixes: a separate commit (`fix(X): adapt to <lib> v<N> breaking change Y`).
 
 ### 7. Suite + lint + build
+
 - Full test suite passes
 - Lint clean (new rules may have landed)
 - Build succeeds
 - No new deprecation warnings in the test output
 
 ### 8. Smoke test
+
 If the upgrade touches a runtime dependency (framework, ORM, HTTP client, etc.), run the app locally and exercise the paths the dependency affects. Automated tests don't catch every regression.
 
 ### 9. Record the upgrade
+
 - Update `.claude/memory-bank/<branch>/decisions/dependency-upgrades.md` (or a per-repo equivalent) with:
   - What bumped and why
   - What broke
@@ -74,6 +84,7 @@ If the upgrade touches a runtime dependency (framework, ORM, HTTP client, etc.),
 ## Output
 
 Every upgrade produces:
+
 - A PR titled `chore(deps): bump <name> from <old> to <new>` (or `fix(deps)` if it's a CVE fix, or `feat(deps)` if it enables a new feature we want)
 - A PR body with: changelog highlights, what broke in our code, what was changed, CVE mentions if applicable, smoke-test results
 - Optional: an entry in the memory-bank decisions log for the record

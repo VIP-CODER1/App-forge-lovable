@@ -44,6 +44,7 @@ For each refactoring step, report:
 
 ```markdown
 ### Step N: <refactoring name>
+
 - Smell addressed: <specific smell>
 - Files: <paths>
 - Diff size: <LOC>
@@ -52,6 +53,7 @@ For each refactoring step, report:
 ```
 
 End with:
+
 - What changed structurally (not behaviorally)
 - What's now easier as a result
 - Remaining smells, ranked, for the next session

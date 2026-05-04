@@ -33,9 +33,7 @@ export interface SupabaseServerClientConfig {
  * returned client across requests — the cookie state is captured at create
  * time.
  */
-export function createSupabaseServerClient(
-  config: SupabaseServerClientConfig,
-): SupabaseClient {
+export function createSupabaseServerClient(config: SupabaseServerClientConfig): SupabaseClient {
   const { url, anonKey, cookieStore, readOnly = true } = config;
 
   return createServerClient(url, anonKey, {

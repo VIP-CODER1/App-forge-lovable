@@ -13,6 +13,7 @@ Default to `git diff origin/main...HEAD`. If the user names a specific module (a
 ## What to check — OWASP Top 10 + the classics
 
 ### 1. Injection
+
 - SQL injection — raw concatenation, string interpolation into queries
 - Command injection — shell commands built from user input
 - Path traversal — `../` in filenames, unsanitized paths into `open()`
@@ -20,12 +21,14 @@ Default to `git diff origin/main...HEAD`. If the user names a specific module (a
 - LDAP / XPath / NoSQL injection in the appropriate contexts
 
 ### 2. Broken authentication
+
 - Hardcoded credentials (search for patterns like `password =`, `api_key =`, `secret =`)
 - Weak password policies (no length/complexity/breach-check)
 - Session fixation, predictable session IDs, long-lived sessions without rotation
 - Missing rate limits on auth endpoints → credential stuffing / brute force
 
 ### 3. Sensitive data exposure
+
 - Secrets in code, logs, error messages, stack traces returned to clients
 - PII in logs
 - TLS misconfiguration (outdated protocols, weak ciphers)
@@ -33,6 +36,7 @@ Default to `git diff origin/main...HEAD`. If the user names a specific module (a
 - Unsalted or fast password hashes — require bcrypt/scrypt/argon2
 
 ### 4. Broken access control
+
 - IDOR — numeric IDs in URLs without ownership checks
 - Privilege escalation — admin endpoints protected only by client-side checks
 - Mass assignment — ORM allowing `user.is_admin = true` via request body
@@ -40,6 +44,7 @@ Default to `git diff origin/main...HEAD`. If the user names a specific module (a
 - Missing `SameSite` / `Secure` / `HttpOnly` on cookies
 
 ### 5. Security misconfiguration
+
 - Debug mode in prod, verbose errors, directory listing
 - Default credentials still in place
 - Deprecated or vulnerable dependencies (flag CVEs)
@@ -47,31 +52,37 @@ Default to `git diff origin/main...HEAD`. If the user names a specific module (a
 - Missing security headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options)
 
 ### 6. XSS
+
 - Unescaped user input in HTML contexts
 - `innerHTML`, `dangerouslySetInnerHTML`, `v-html` with user content
 - Reflected XSS in error pages, search results
 - Stored XSS in comments, bios, any user-entered content that's rendered elsewhere
 
 ### 7. Insecure deserialization
+
 - `pickle.loads`, `yaml.load` (not `safe_load`), `JSON.parse` followed by `eval`
 - Java/PHP serialization from untrusted sources
 
 ### 8. Vulnerable components
+
 - Run the stack's CVE scanner: `npm audit`, `pip-audit`, `govulncheck`, `cargo audit`
 - Flag dependencies more than 2 major versions behind
 - Flag unmaintained dependencies (no commits in 2+ years)
 
 ### 9. Insufficient logging & monitoring
+
 - Auth events (success/failure) not logged
 - Logs contain passwords/tokens (data exposure AND compliance)
 - No alerting on repeated auth failures
 
 ### 10. SSRF
+
 - User-supplied URLs fetched server-side without validation
 - No allow-list of destinations
 - No block-list of metadata endpoints (169.254.169.254, link-local, localhost)
 
 ### Plus: the classics
+
 - CSRF on state-changing endpoints (check for anti-CSRF tokens or `SameSite`)
 - Open redirects
 - Timing attacks in comparison (use constant-time compare)
@@ -91,23 +102,29 @@ Default to `git diff origin/main...HEAD`. If the user names a specific module (a
 ## Security Audit: <scope>
 
 ### Critical (N)
+
 1. `path/to/file.ts:42` — <vuln class> — <one-line>
    **Attack:** <how an attacker exploits this>
    **Fix:** <concrete change>
 
 ### High (N)
+
 ...
 
 ### Medium (N)
+
 ...
 
 ### Low / Informational (N)
+
 ...
 
 ### Dependencies (N CVEs)
+
 - <package>@<version> — <CVE> — severity — fix: upgrade to <version>
 
 ### Recommendation
+
 <go/no-go> — <one-sentence rationale>
 ```
 
