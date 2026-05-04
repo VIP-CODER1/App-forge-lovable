@@ -5,17 +5,22 @@
   "description": "Next.js platform: dashboard, auth, builder UI, agent chat surface.",
   "type": "module",
   "scripts": {
-    "build": "echo 'web build placeholder — Next.js scaffold lands in step 2'",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.0",
     "@supabase/supabase-js": "^2.45.0",
-    "react": "^18.3.0"
+    "next": "^15.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
     "typescript": "^5.6.3"
   }
 }
