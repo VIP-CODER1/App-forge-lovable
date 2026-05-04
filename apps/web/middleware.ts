@@ -1,14 +1,23 @@
 // Required env vars (see .env.example at the repo root):
 //   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 //   CLERK_SECRET_KEY
-//
-// Routing protections land in M1.4 (this milestone) — for now this
-// middleware is a no-op pass-through that just registers Clerk so the
-// auth() helper resolves in route handlers.
 
-import { clerkMiddleware } from '@clerk/nextjs/server';
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-export default clerkMiddleware();
+const isProtectedRoute = createRouteMatcher([
+  '/dashboard(.*)',
+  '/build(.*)',
+  '/apps(.*)',
+]);
+
+export default clerkMiddleware((auth, req) => {
+  if (isProtectedRoute(req)) {
+    const session = auth();
+    if (session.userId === null) {
+      return session.redirectToSignIn();
+    }
+  }
+});
 
 export const config = {
   matcher: [
