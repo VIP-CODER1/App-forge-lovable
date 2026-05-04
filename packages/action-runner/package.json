@@ -1,0 +1,23 @@
+{
+  "name": "@app-forge/action-runner",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Bolt-style structured action layer: write_file, run_shell, deploy. Auditable, replayable.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

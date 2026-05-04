@@ -1,0 +1,16 @@
+{
+  "name": "@app-forge/web",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Next.js platform: dashboard, auth, builder UI, agent chat surface.",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'web build placeholder — Next.js scaffold lands in step 2'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

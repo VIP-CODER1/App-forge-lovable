@@ -1,0 +1,27 @@
+.claude/logs/
+.claude/settings.local.json
+.claude/settings.json.proposed
+.claude/settings.json.pre-boilerplate
+.claude/memory-bank/
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+.turbo/
+
+# Test / coverage
+coverage/
+
+# Env (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

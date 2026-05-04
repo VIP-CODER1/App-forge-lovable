@@ -1,0 +1,23 @@
+{
+  "name": "@app-forge/connectors",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Nango wrapper + per-connector schema (Slack, Google Drive, ...).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

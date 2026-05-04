@@ -1,0 +1,23 @@
+{
+  "name": "@app-forge/scaffolds",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Template apps the agent clones from. MVP target: react-supabase (Vite + React + Tailwind + shadcn/ui + Supabase client).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
