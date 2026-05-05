@@ -2,31 +2,14 @@ import { UserButton } from '@clerk/nextjs';
 
 export function Topbar() {
   return (
-    <header
-      style={{
-        gridArea: 'topbar',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        padding: '0.75rem 2rem',
-        borderBottom: '1px solid #e5e7eb',
-        gap: '1rem',
-      }}
-    >
+    <header className="flex items-center justify-end gap-4 border-b border-border px-8 py-3">
       <a
         href="#main-content"
-        style={{
-          position: 'absolute',
-          left: '-9999px',
-          top: 'auto',
-          width: 1,
-          height: 1,
-          overflow: 'hidden',
-        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-fg focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-bg"
       >
         Skip to main content
       </a>
-      <UserButton afterSignOutUrl="/" />
+      <UserButton />
     </header>
   );
 }

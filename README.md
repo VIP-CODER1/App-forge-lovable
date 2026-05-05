@@ -83,56 +83,101 @@ Workspace package names are `@app-forge/*` and use `workspace:*` for cross-packa
 
 ### Full folder structure
 
+Reflects current state through milestone 1 (platform shell + Clerk auth) and milestone 2.2 (first migration). Status tags: ✓ shipped · ◐ partial · ◇ planned.
+
 ```
 lovable-clone/
 ├── apps/
-│   ├── web/                          # Next.js 15 platform UI
-│   │   ├── src/index.ts
+│   ├── web/                                    # ✓ Next.js 15 platform UI
+│   │   ├── src/
+│   │   │   ├── app/
+│   │   │   │   ├── api/chat/route.ts           # ◐ early prompt-stream handler
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   ├── layout.tsx              # AppShell wrapper for protected routes
+│   │   │   │   │   └── page.tsx                # ◐ dashboard placeholder + ?prompt= preview
+│   │   │   │   ├── sign-in/[[...sign-in]]/page.tsx   # Clerk catch-all
+│   │   │   │   ├── sign-up/[[...sign-up]]/page.tsx   # Clerk catch-all
+│   │   │   │   ├── globals.css                 # Tailwind directives
+│   │   │   │   ├── layout.tsx                  # ClerkProvider + html/body
+│   │   │   │   └── page.tsx                    # public landing
+│   │   │   ├── components/
+│   │   │   │   ├── logo.tsx
+│   │   │   │   ├── prompt-composer.tsx         # ◐ MVP builder input
+│   │   │   │   ├── run-stream.tsx              # ◐ SSE consumer skeleton
+│   │   │   │   ├── shell/{AppShell,Sidebar,Topbar}.tsx   # authed-route shell
+│   │   │   │   ├── today-badge.tsx             # demo component (locale-aware)
+│   │   │   │   └── today-badge.test.ts         # 5-case Vitest suite
+│   │   │   ├── lib/
+│   │   │   │   ├── env.ts                      # required-var validator
+│   │   │   │   └── supabase/
+│   │   │   │       ├── server.ts               # @supabase/ssr wrapper
+│   │   │   │       └── server.test.ts          # 8-case Vitest suite
+│   │   │   └── middleware.ts                   # clerkMiddleware + protected-route matcher
+│   │   ├── next.config.mjs
+│   │   ├── next-env.d.ts                       # Next-generated; ESLint-ignored
+│   │   ├── postcss.config.mjs                  # Tailwind pipeline
+│   │   ├── tailwind.config.ts
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   └── agent/                        # LangGraph worker
-│       ├── src/index.ts
+│   └── agent/                                  # ◇ LangGraph worker (M5)
+│       ├── src/index.ts                        # placeholder constant
 │       ├── package.json
 │       └── tsconfig.json
 ├── packages/
-│   ├── action-runner/                # Typed actions + executor
-│   │   ├── src/index.ts
+│   ├── action-runner/                          # ◇ Typed actions + executor (M3)
+│   │   ├── src/index.ts                        # type-stub only
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   ├── connectors/                   # Nango wrapper (Slack, Drive)
-│   │   ├── src/index.ts
+│   ├── connectors/                             # ◇ Nango wrapper, Slack/Drive (M7)
+│   │   ├── src/index.ts                        # type-stub only
 │   │   ├── package.json
 │   │   └── tsconfig.json
-│   └── scaffolds/                    # Templates the agent clones
-│       ├── src/index.ts
+│   └── scaffolds/                              # ◇ react-supabase template (M4)
+│       ├── src/index.ts                        # type-stub only
 │       ├── package.json
 │       └── tsconfig.json
-├── infra/                            # (planned) Supabase / Vercel / Nango config
+├── supabase/                                   # ✓ Supabase CLI project
+│   ├── config.toml                             # local dev ports + Supabase Auth disabled
+│   └── migrations/
+│       ├── 0001_init.sql                       # users + apps + default-deny RLS
+│       └── 0001_init.down.sql                  # reverse-order drop
 ├── docs/
-│   └── adr/                          # (planned) Architecture decision records
+│   └── adr/                                    # ✓ Architecture decision records
+│       ├── README.md                           # ADR index + how-to
+│       ├── template.md                         # Nygard short-form template
+│       ├── 0001-supabase-multitenancy.md       # Accepted 2026-05-04
+│       └── 0002-stack-selection.md             # Accepted 2026-05-04
 ├── .github/
-│   └── workflows/ci.yml              # lint · format-check · typecheck · test
-├── .claude/                          # Claude Code config: skills, hooks, agents
-│   ├── agents/                       # Subagents (researcher, reviewer, …)
-│   ├── hooks/                        # file-guard, pre-write-lint, …
-│   ├── skills/                       # Slash-command skills (/pr, /debug, …)
-│   ├── logs/                         # Session logs
-│   └── settings.json
-├── CLAUDE.md                         # Project instructions for Claude
-├── CLAUDE-activeContext.md           # Memory bank: in-flight work
-├── CLAUDE-decisions.md               # Memory bank: ADR-lite log
-├── CLAUDE-patterns.md                # Memory bank: reusable patterns
-├── CLAUDE-troubleshooting.md         # Memory bank: weird bugs and fixes
-├── README.md                         # You are here
-├── package.json                      # Root scripts: preflight, lint, test, …
-├── pnpm-workspace.yaml               # Workspace globs
-├── tsconfig.base.json                # Strict TS config inherited by all workspaces
-├── eslint.config.mjs                 # ESLint 9 flat config
-├── vitest.config.ts                  # Root test runner config
+│   └── workflows/ci.yml                        # lint · format-check · typecheck · test
+├── .claude/                                    # Claude Code config (boilerplate-managed)
+│   ├── agents/                                 # 5 always-on + 3 stack-gated subagents
+│   ├── hooks/                                  # file-guard, pre-write-lint, post-write-test, …
+│   ├── skills/                                 # 13 slash-command skills (/pr, /debug, …)
+│   ├── logs/                                   # session-YYYYMMDD.log files
+│   ├── memory-bank/main/                       # branch-scoped specs/, tasks/, sessions.md
+│   └── settings.json                           # hook wiring
+├── CLAUDE.md                                   # Project instructions for Claude
+├── CLAUDE-activeContext.md                     # Memory bank: in-flight work
+├── CLAUDE-decisions.md                         # Memory bank: ADR-lite log
+├── CLAUDE-patterns.md                          # Memory bank: reusable patterns
+├── CLAUDE-troubleshooting.md                   # Memory bank: weird bugs + fixes
+├── README.md                                   # You are here
+├── package.json                                # Root scripts: preflight, lint, test, …
+├── pnpm-lock.yaml                              # committed (reproducible installs)
+├── pnpm-workspace.yaml                         # apps/*, packages/* globs
+├── tsconfig.base.json                          # Strict TS, inherited by all workspaces
+├── eslint.config.mjs                           # ESLint 9 flat config + per-workspace JSX block
+├── vitest.config.ts                            # Root test runner (node env)
 ├── .prettierrc / .prettierignore
 ├── .editorconfig
-└── .gitignore
+└── .gitignore                                  # ignores .env*, .claude/logs, .claude/memory-bank, …
 ```
+
+**Notable divergences from the planning artifacts** (worth knowing if you read [`.claude/memory-bank/main/specs/`](.claude/memory-bank/main/specs/)):
+
+- `supabase/` lives at repo root, not `infra/supabase/` — convention drift from M2 spec; tracked for resolution.
+- `apps/web/middleware.ts` lives under `src/` — Next.js accepts both placements; current location is valid.
+- Tailwind + PostCSS landed in `apps/web/` ahead of the milestone they were nominally scheduled for; addendum needed in [ADR-0002](docs/adr/0002-stack-selection.md).
 
 ### How a prompt becomes an app
 

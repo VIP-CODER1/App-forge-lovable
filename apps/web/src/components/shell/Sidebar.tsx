@@ -1,34 +1,28 @@
 import Link from 'next/link';
+import { Logo } from '../logo';
 
-/**
- * Server component — no client-side activeness yet (post-MVP polish).
- * Reaching for `usePathname` to highlight the active link is M1.5+.
- */
 export function Sidebar() {
   return (
-    <aside
-      style={{
-        gridArea: 'sidebar',
-        borderRight: '1px solid #e5e7eb',
-        padding: '1.5rem 1rem',
-        background: '#fafafa',
-      }}
-    >
+    <aside className="row-span-2 border-r border-border bg-surface/50 px-4 py-6">
       <Link
-        href="/dashboard"
-        style={{ fontWeight: 600, fontSize: '1.125rem', textDecoration: 'none', color: '#111' }}
+        href="/"
+        aria-label="app-forge home"
+        className="flex items-center gap-2 px-2 text-fg"
       >
-        app-forge
+        <Logo size={22} className="text-accent" />
+        <span className="text-base font-semibold tracking-tight">
+          app-forge
+        </span>
       </Link>
-      <nav aria-label="Primary" style={{ marginTop: '2rem' }}>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.5rem' }}>
+      <nav aria-label="Primary" className="mt-8">
+        <ul className="grid list-none gap-1 p-0">
           <li>
-            <Link href="/dashboard" style={navLinkStyle}>
+            <Link href="/dashboard" className={navLinkClass}>
               Dashboard
             </Link>
           </li>
           <li>
-            <Link href="/build" style={navLinkStyle}>
+            <Link href="/build" className={navLinkClass}>
               Build
             </Link>
           </li>
@@ -38,12 +32,5 @@ export function Sidebar() {
   );
 }
 
-const navLinkStyle = {
-  display: 'block',
-  padding: '0.5rem 0.75rem',
-  borderRadius: '0.375rem',
-  textDecoration: 'none',
-  color: '#374151',
-  minHeight: '44px',
-  lineHeight: '1.75rem',
-} as const;
+const navLinkClass =
+  'block rounded-md px-3 py-2 text-sm text-muted transition hover:bg-bg/60 hover:text-fg';

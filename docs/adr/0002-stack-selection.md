@@ -25,7 +25,7 @@ The platform stack:
 | Package manager        | pnpm                                                  | 9 (workspaces)                                                                                 |
 | Platform UI            | Next.js                                               | 15 (App Router)                                                                                |
 | UI runtime             | React                                                 | 18                                                                                             |
-| Auth                   | Clerk (`@clerk/nextjs`)                               | 5.x at install time (M1.3)                                                                     |
+| Auth                   | Clerk (`@clerk/nextjs`)                               | 7.x (bumped from 5.7.6 → 7.3.0 on 2026-05-04 to fix Next 15 sync-dynamic-apis warnings; 5.x is a dead branch) |
 | DB / backend           | Supabase (Postgres 15, Storage, Edge Functions)       | Postgres 15                                                                                    |
 | Supabase client (SSR)  | `@supabase/ssr`                                       | 0.5.x                                                                                          |
 | Supabase client (core) | `@supabase/supabase-js`                               | 2.45.x                                                                                         |

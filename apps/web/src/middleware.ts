@@ -10,9 +10,9 @@ const isProtectedRoute = createRouteMatcher([
   '/apps(.*)',
 ]);
 
-export default clerkMiddleware((auth, req) => {
+export default clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) {
-    const session = auth();
+    const session = await auth();
     if (session.userId === null) {
       return session.redirectToSignIn();
     }
