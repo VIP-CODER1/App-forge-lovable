@@ -2,9 +2,13 @@
 
 > Turn a sentence into a deployed app. Browser-only. No code required.
 
-**app-forge** is a platform that takes a natural-language prompt — _"a dashboard charting last month's sales from this CSV"_, _"a Q&A bot over my Slack workspace"_ — and ships a real, deployed **React + Supabase** application with its own URL, OAuth connectors, and a live preview. End-to-end, in the browser.
+ **app-forge** is a platform that takes a natural-language prompt — _"a dashboard charting last month's sales from this CSV"_, _"a Q&A bot over my Slack workspace"_ — and ships a real, deployed **React + Supabase** application with its own URL, OAuth connectors, and a live preview. End-to-end, in the browser.
 
 It's a Lovable-style builder, rebuilt around three ideas the current generation of AI app-builders gets wrong.
+<img width="1919" height="924" alt="Screenshot 2026-05-04 171723" src="https://github.com/user-attachments/assets/b3ef9db0-871b-432c-93a2-56b1d9679e6f" />
+<img width="1919" height="773" alt="Screenshot 2026-05-04 184251" src="https://github.com/user-attachments/assets/a913b8a0-ad46-4d8b-a25b-5183a706f516" />
+
+
 
 ---
 
